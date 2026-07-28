@@ -17,7 +17,7 @@ public class LoginPage {
     // Кнопка "Восстановить пароль"
     private By passwordRecoveryButton = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Восстановить пароль']");
 
-    // Конструктор класса LoginPage
+    // Конструктор класса
     public LoginPage(WebDriver driver){
         this.driver = driver;
     }

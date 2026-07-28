@@ -22,7 +22,7 @@ public class MainPage {
     // Раздел "Начинки"
     private By fillingsSection = By.xpath(".//span[contains(@class, 'text_type_main-default') and text()='Начинки']");
 
-    // Конструктор класса MainPage
+    // Конструктор класса
     public MainPage(WebDriver driver){
         this.driver = driver;
     }

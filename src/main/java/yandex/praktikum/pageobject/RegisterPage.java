@@ -17,7 +17,7 @@ public class RegisterPage {
     // Кнопка "Войти"
     private By loginLink = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Войти']");
 
-    // Конструктор класса RegisterPage
+    // Конструктор класса
     public RegisterPage(WebDriver driver){
         this.driver = driver;
     }
