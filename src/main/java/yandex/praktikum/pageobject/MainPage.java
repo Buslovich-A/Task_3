@@ -12,7 +12,7 @@ public class MainPage {
     // Кнопка "Личный кабинет"
     private By profileButton = By.xpath(".//p[contains(@class, 'AppHeader_header__linkText') and text()='Личный Кабинет']");
     // Кнопка «Войти в аккаунт»
-    private By loginButton = By.xpath("//button[contains(@class, 'button_button') and text()='Войти в аккаунт']");
+    private By loginToAccountButton = By.xpath("//button[contains(@class, 'button_button') and text()='Войти в аккаунт']");
     // Кнопка "Конструктор"
     private By constructorButton = By.xpath(".//p[contains(@class, 'AppHeader_header__linkText') and text()='Конструктор']");
     // Раздел "Булки"
@@ -32,8 +32,8 @@ public class MainPage {
         driver.findElement(profileButton).click();
     }
 
-    public void clickLoginButton() {
-        driver.findElement(loginButton).click();
+    public void clickLoginToAccountButton() {
+        driver.findElement(loginToAccountButton).click();
     }
 
     public void clickConstructorButton() {
