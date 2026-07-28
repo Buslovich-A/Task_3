@@ -13,7 +13,7 @@ public class LoginPage {
     // Кнопка "Войти"
     private By loginButton = By.xpath(".//button[contains(@class, 'button_button_type_primary') and text()='Войти']");
     // Кнопка "Зарегистрироваться"
-    private By registerButton = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Зарегистрироваться']");
+    private By registerLink = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Зарегистрироваться']");
     // Кнопка "Восстановить пароль"
     private By passwordRecoveryButton = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Восстановить пароль']");
 
@@ -35,8 +35,8 @@ public class LoginPage {
         driver.findElement(loginButton).click();
     }
 
-    public void clickRegisterButton() {
-        driver.findElement(registerButton).click();
+    public void clickRegisterLink() {
+        driver.findElement(registerLink).click();
     }
 
     public void clickPasswordRecoveryButton() {

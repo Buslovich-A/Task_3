@@ -1,0 +1,46 @@
+package yandex.praktikum.pageobject;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class RegisterPage {
+    private WebDriver driver;
+
+    // Поле "Имя"
+    private By nameField = By.xpath("(//fieldset[contains(@class, 'Auth_fieldset')])[1]//input[contains(@class, 'input__textfield') and @name='name']");
+    // Поле "Email"
+    private By emailField = By.xpath("(//fieldset[contains(@class, 'Auth_fieldset')])[2]//input[contains(@class, 'input__textfield') and @name='name']");
+    // Поле "Пароль"
+    private By passwordField = By.xpath(".//input[contains(@class, 'input__textfield') and @name='Пароль']");
+    // Кнопка "Зарегистрироваться"
+    private By registerButton = By.xpath(".//button[contains(@class, 'button_button_type_primary') and text()='Зарегистрироваться']");
+    // Кнопка "Войти"
+    private By loginLink = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Войти']");
+
+    // Конструктор класса RegisterPage
+    public RegisterPage(WebDriver driver){
+        this.driver = driver;
+    }
+
+    // Методы для элементов страницы логина
+    public void enterName(String name) {
+        driver.findElement(nameField).sendKeys(name);
+    }
+
+    public void enterEmail(String email) {
+        driver.findElement(emailField).sendKeys(email);
+    }
+
+    public void enterPassword(String password) {
+        driver.findElement(passwordField).sendKeys(password);
+    }
+
+    public void clickRegisterButton() {
+        driver.findElement(registerButton).click();
+    }
+
+    public void clickLoginLink() {
+        driver.findElement(loginLink).click();
+    }
+
+}
