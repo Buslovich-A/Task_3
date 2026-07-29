@@ -33,7 +33,7 @@ public class MainPage {
         driver.findElement(profileButton).click();
     }
 
-    @Step("Клик по кнопке Войти")
+    @Step("Клик по кнопке Войти в аккаунт")
     public void clickLoginToAccountButton() {
         driver.findElement(loginToAccountButton).click();
     }
@@ -63,6 +63,10 @@ public class MainPage {
         By selectedSection = By.xpath(".//div[contains(@class,'current')]//span[contains(@class,'text_type_main-default') and text()='" + sectionName + "']");
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(selectedSection));
+    }
+
+    public By getLoginToAccountButton() {
+        return loginToAccountButton;
     }
 
 }
