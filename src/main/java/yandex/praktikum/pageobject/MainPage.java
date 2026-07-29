@@ -1,5 +1,6 @@
 package yandex.praktikum.pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -27,31 +28,37 @@ public class MainPage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы
+    @Step("Клик по кнопке Личный Кабинет")
     public void clickProfileButton() {
         driver.findElement(profileButton).click();
     }
 
+    @Step("Клик по кнопке Войти")
     public void clickLoginToAccountButton() {
         driver.findElement(loginToAccountButton).click();
     }
 
+    @Step("Клик по кнопке Конструктор")
     public void clickConstructorButton() {
         driver.findElement(constructorButton).click();
     }
 
+    @Step("Выбрать раздел Булочки")
     public void clickBunsSection() {
         driver.findElement(bunsSection).click();
     }
 
+    @Step("Выбрать раздел Соусы")
     public void clickSaucesSection() {
         driver.findElement(saucesSection).click();
     }
 
+    @Step("Выбрать раздел Начинки")
     public void clickFillingsSection() {
         driver.findElement(fillingsSection).click();
     }
 
+    @Step("Проверка открытия раздела Конструктора")
     public void checkConstructorSectionVisibility(String sectionName) {
         By selectedSection = By.xpath(".//div[contains(@class,'current')]//span[contains(@class,'text_type_main-default') and text()='" + sectionName + "']");
         new WebDriverWait(driver, Duration.ofSeconds(3))

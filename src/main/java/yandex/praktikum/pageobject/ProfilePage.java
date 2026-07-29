@@ -1,5 +1,6 @@
 package yandex.praktikum.pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -18,15 +19,17 @@ public class ProfilePage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы
+    @Step("Клик по кнопке Конструктор")
     public void clickConstructorButton() {
         driver.findElement(constructorButton).click();
     }
 
+    @Step("Клик по логотипу Stellar Burgers")
     public void clickStellarBurgersLogo() {
         driver.findElement(stellarBurgersLogo).click();
     }
 
+    @Step("Клик по кнопке Выход")
     public void clickLogoutButton() {
         driver.findElement(logoutButton).click();
     }

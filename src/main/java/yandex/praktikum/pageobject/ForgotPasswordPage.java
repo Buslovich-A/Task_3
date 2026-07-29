@@ -1,5 +1,6 @@
 package yandex.praktikum.pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -18,15 +19,17 @@ public class ForgotPasswordPage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы
+    @Step("Ввод email")
     public void enterEmail(String email) {
         driver.findElement(emailField).sendKeys(email);
     }
 
+    @Step("Клик по кнопке Восстановить")
     public void clickRecoverButton() {
         driver.findElement(recoverButton).click();
     }
 
+    @Step("Клик по ссылке Войти")
     public void clickLoginLink() {
         driver.findElement(loginLink).click();
     }

@@ -1,5 +1,6 @@
 package yandex.praktikum.pageobject;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -22,23 +23,27 @@ public class RegisterPage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы
+    @Step("Ввод имени")
     public void enterName(String name) {
         driver.findElement(nameField).sendKeys(name);
     }
 
+    @Step("Ввод email")
     public void enterEmail(String email) {
         driver.findElement(emailField).sendKeys(email);
     }
 
+    @Step("Ввод пароля")
     public void enterPassword(String password) {
         driver.findElement(passwordField).sendKeys(password);
     }
 
+    @Step("Клик по кнопке Зарегистрироваться")
     public void clickRegisterButton() {
         driver.findElement(registerButton).click();
     }
 
+    @Step("Клик по ссылке Войти")
     public void clickLoginLink() {
         driver.findElement(loginLink).click();
     }
