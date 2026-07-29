@@ -3,6 +3,10 @@ package yandex.praktikum.pageobject;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class RegisterPage {
     private WebDriver driver;
@@ -17,6 +21,9 @@ public class RegisterPage {
     private By registerButton = By.xpath(".//button[contains(@class, 'button_button_type_primary') and text()='Зарегистрироваться']");
     // Кнопка "Войти"
     private By loginLink = By.xpath(".//a[contains(@class, 'Auth_link') and text()='Войти']");
+    // Ошибка "Некорректный пароль"
+    private By incorrectPasswordMessage = By.xpath(".//p[contains(@class, 'input__error') and text()='Некорректный пароль']");
+
 
     // Конструктор класса
     public RegisterPage(WebDriver driver){
@@ -46,6 +53,12 @@ public class RegisterPage {
     @Step("Клик по ссылке Войти")
     public void clickLoginLink() {
         driver.findElement(loginLink).click();
+    }
+
+    @Step("Проверка появления сообщения Некорректный пароль")
+    public void checkIncorrectPasswordMessageVisibility() {
+        new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(ExpectedConditions.visibilityOfElementLocated(incorrectPasswordMessage));
     }
 
 }

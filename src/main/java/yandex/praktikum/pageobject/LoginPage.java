@@ -3,6 +3,10 @@ package yandex.praktikum.pageobject;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginPage {
     private WebDriver driver;
@@ -46,6 +50,12 @@ public class LoginPage {
     @Step("Клик по ссылке Восстановить пароль")
     public void clickPasswordRecoveryButton() {
         driver.findElement(passwordRecoveryButton).click();
+    }
+
+    @Step("Проверка открытия формы логина")
+    public void checkLoginPageVisibility() {
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
     }
 
 }
