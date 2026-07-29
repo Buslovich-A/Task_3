@@ -27,7 +27,7 @@ public class MainPage {
         this.driver = driver;
     }
 
-    // Методы для элементов главной страницы
+    // Методы для элементов страницы
     public void clickProfileButton() {
         driver.findElement(profileButton).click();
     }

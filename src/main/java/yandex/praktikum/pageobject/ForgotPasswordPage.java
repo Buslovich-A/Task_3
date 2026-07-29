@@ -18,7 +18,7 @@ public class ForgotPasswordPage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы логина
+    // Методы для элементов страницы
     public void enterEmail(String email) {
         driver.findElement(emailField).sendKeys(email);
     }

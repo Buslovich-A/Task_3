@@ -22,7 +22,7 @@ public class RegisterPage {
         this.driver = driver;
     }
 
-    // Методы для элементов страницы логина
+    // Методы для элементов страницы
     public void enterName(String name) {
         driver.findElement(nameField).sendKeys(name);
     }
