@@ -3,6 +3,10 @@ package yandex.praktikum.pageobject;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class ProfilePage {
     private WebDriver driver;
@@ -32,6 +36,12 @@ public class ProfilePage {
     @Step("Клик по кнопке Выход")
     public void clickLogoutButton() {
         driver.findElement(logoutButton).click();
+    }
+
+    @Step("Проверка отображения кнопки Выход")
+    public void checkLogoutButtonVisibility() {
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(logoutButton));
     }
 
 }

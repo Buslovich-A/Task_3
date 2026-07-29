@@ -14,7 +14,7 @@ public class ConstructorTest {
     private MainPage mainPage;
 
     @Before
-    public void setupUp() {
+    public void setUp() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
         driver = new Browser().getWebDriver("chrome");
