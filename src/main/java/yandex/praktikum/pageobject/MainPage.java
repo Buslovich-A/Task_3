@@ -22,6 +22,9 @@ public class MainPage {
     private By saucesSection = By.xpath(".//span[contains(@class, 'text_type_main-default') and text()='Соусы']");
     // Раздел "Начинки"
     private By fillingsSection = By.xpath(".//span[contains(@class, 'text_type_main-default') and text()='Начинки']");
+    // Кнопка "Оформить заказ"
+    private By createOrderButton = By.xpath(".//button[contains(@class, 'button_button') and text()='Оформить заказ']");
+
 
     // Конструктор класса
     public MainPage(WebDriver driver){
@@ -67,6 +70,12 @@ public class MainPage {
 
     public By getLoginToAccountButton() {
         return loginToAccountButton;
+    }
+
+    @Step("Проверка отображения кнопки Оформить заказ")
+    public void checkCreateOrderButtonVisibility() {
+        new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(ExpectedConditions.visibilityOfElementLocated(createOrderButton));
     }
 
 }
