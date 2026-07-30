@@ -25,7 +25,6 @@ public class MainPage {
     // Кнопка "Оформить заказ"
     private By createOrderButton = By.xpath(".//button[contains(@class, 'button_button') and text()='Оформить заказ']");
 
-
     // Конструктор класса
     public MainPage(WebDriver driver){
         this.driver = driver;
@@ -66,10 +65,6 @@ public class MainPage {
         By selectedSection = By.xpath(".//div[contains(@class,'current')]//span[contains(@class,'text_type_main-default') and text()='" + sectionName + "']");
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(selectedSection));
-    }
-
-    public By getLoginToAccountButton() {
-        return loginToAccountButton;
     }
 
     @Step("Проверка отображения кнопки Оформить заказ")

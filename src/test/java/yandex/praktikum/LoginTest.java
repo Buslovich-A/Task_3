@@ -5,7 +5,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import yandex.praktikum.pageobject.ForgotPasswordPage;
 import yandex.praktikum.pageobject.LoginPage;
 import yandex.praktikum.pageobject.MainPage;
@@ -27,9 +26,7 @@ public class LoginTest {
 
     @Before
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
-        driver = new Browser().getWebDriver("chrome", options);
+        driver = new WebDriverCreator().createWebDriver();
         mainPage = new MainPage(driver);
         driver.get("https://qa-stellarburgers.education-services.ru/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
