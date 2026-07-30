@@ -5,12 +5,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 public class Browser {
-    public WebDriver getWebDriver(String browserName) {
+    public WebDriver getWebDriver(String browserName, ChromeOptions options) {
         switch (browserName) {
             case "chrome":
-                return new ChromeDriver();
+                return new ChromeDriver(options);
             case "yandex":
-                ChromeOptions options = new ChromeOptions();
                 options.setBinary("C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe");
                 return new ChromeDriver(options);
         }

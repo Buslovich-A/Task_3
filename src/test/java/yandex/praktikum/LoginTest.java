@@ -29,7 +29,7 @@ public class LoginTest {
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
-        driver = new Browser().getWebDriver("chrome");
+        driver = new Browser().getWebDriver("chrome", options);
         mainPage = new MainPage(driver);
         driver.get("https://qa-stellarburgers.education-services.ru/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
