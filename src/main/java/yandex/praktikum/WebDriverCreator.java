@@ -5,6 +5,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 public class WebDriverCreator {
+    public static final String BASE_URL = "https://qa-stellarburgers.education-services.ru/";
 
     public static WebDriver createWebDriver() {
         String browser = System.getProperty("browser");

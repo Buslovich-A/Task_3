@@ -9,7 +9,7 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class UserOperations {
 
-    String baseUrl = "https://qa-stellarburgers.education-services.ru/api";
+    String baseUrl = (WebDriverCreator.BASE_URL + "api");
 
     @Step("Create user (POST /auth/register)")
     public Response sendCreateUserRequest(User user){

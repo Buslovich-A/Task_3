@@ -9,6 +9,8 @@ import yandex.praktikum.pageobject.MainPage;
 
 import java.time.Duration;
 
+import static org.junit.Assert.assertEquals;
+
 public class ConstructorTest {
     private WebDriver driver;
     private MainPage mainPage;
@@ -18,28 +20,27 @@ public class ConstructorTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
         driver = new WebDriverCreator().createWebDriver();
+        driver.get(WebDriverCreator.BASE_URL);
         mainPage = new MainPage(driver);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("https://qa-stellarburgers.education-services.ru/");
     }
 
     @Test
     public void selectBunsSection() {
         mainPage.clickSaucesSection();
         mainPage.clickBunsSection();
-        mainPage.checkConstructorSectionVisibility("Булки");
+        assertEquals("Булки", mainPage.getConstructorSectionNameText("Булки"));
     }
 
     @Test
     public void selectSaucesSection() {
         mainPage.clickSaucesSection();
-        mainPage.checkConstructorSectionVisibility("Соусы");
+        assertEquals("Соусы", mainPage.getConstructorSectionNameText("Соусы"));
     }
 
     @Test
     public void selectFillingsSection() {
         mainPage.clickFillingsSection();
-        mainPage.checkConstructorSectionVisibility("Начинки");
+        assertEquals("Начинки", mainPage.getConstructorSectionNameText("Начинки"));
     }
 
     @After

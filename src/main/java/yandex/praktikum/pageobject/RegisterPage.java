@@ -47,18 +47,20 @@ public class RegisterPage {
 
     @Step("Клик по кнопке Зарегистрироваться")
     public void clickRegisterButton() {
-        driver.findElement(registerButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(registerButton)).click();
     }
 
     @Step("Клик по ссылке Войти")
     public void clickLoginLink() {
-        driver.findElement(loginLink).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(loginLink)).click();
     }
 
-    @Step("Проверка появления сообщения Некорректный пароль")
-    public void checkIncorrectPasswordMessageVisibility() {
-        new WebDriverWait(driver, Duration.ofSeconds(2))
-                .until(ExpectedConditions.visibilityOfElementLocated(incorrectPasswordMessage));
+    @Step("Проверка сообщения Некорректный пароль")
+    public String getIncorrectPasswordMessageText() {
+        return new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(ExpectedConditions.visibilityOfElementLocated(incorrectPasswordMessage)).getText();
     }
 
 }

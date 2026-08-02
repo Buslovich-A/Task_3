@@ -25,23 +25,26 @@ public class ProfilePage {
 
     @Step("Клик по кнопке Конструктор")
     public void clickConstructorButton() {
-        driver.findElement(constructorButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(constructorButton)).click();
     }
 
     @Step("Клик по логотипу Stellar Burgers")
     public void clickStellarBurgersLogo() {
-        driver.findElement(stellarBurgersLogo).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(stellarBurgersLogo)).click();
     }
 
     @Step("Клик по кнопке Выход")
     public void clickLogoutButton() {
-        driver.findElement(logoutButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(logoutButton)).click();
     }
 
     @Step("Проверка отображения кнопки Выход")
-    public void checkLogoutButtonVisibility() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOfElementLocated(logoutButton));
+    public String getLogoutButtonText() {
+        return new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(logoutButton)).getText();
     }
 
 }

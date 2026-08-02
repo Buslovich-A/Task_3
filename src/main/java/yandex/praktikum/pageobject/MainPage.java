@@ -26,51 +26,57 @@ public class MainPage {
     private By createOrderButton = By.xpath(".//button[contains(@class, 'button_button') and text()='Оформить заказ']");
 
     // Конструктор класса
-    public MainPage(WebDriver driver){
+    public MainPage(WebDriver driver) {
         this.driver = driver;
     }
 
     @Step("Клик по кнопке Личный Кабинет")
     public void clickProfileButton() {
-        driver.findElement(profileButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(profileButton)).click();
     }
 
     @Step("Клик по кнопке Войти в аккаунт")
     public void clickLoginToAccountButton() {
-        driver.findElement(loginToAccountButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(loginToAccountButton)).click();
     }
 
     @Step("Клик по кнопке Конструктор")
     public void clickConstructorButton() {
-        driver.findElement(constructorButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(constructorButton)).click();
     }
 
     @Step("Выбрать раздел Булочки")
     public void clickBunsSection() {
-        driver.findElement(bunsSection).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(bunsSection)).click();
     }
 
     @Step("Выбрать раздел Соусы")
     public void clickSaucesSection() {
-        driver.findElement(saucesSection).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(saucesSection)).click();
     }
 
     @Step("Выбрать раздел Начинки")
     public void clickFillingsSection() {
-        driver.findElement(fillingsSection).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(fillingsSection)).click();
     }
 
-    @Step("Проверка открытия раздела Конструктора")
-    public void checkConstructorSectionVisibility(String sectionName) {
+    @Step("Проверка отображения разделов Конструктора")
+    public String getConstructorSectionNameText(String sectionName) {
         By selectedSection = By.xpath(".//div[contains(@class,'current')]//span[contains(@class,'text_type_main-default') and text()='" + sectionName + "']");
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOfElementLocated(selectedSection));
+        return new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(selectedSection)).getText();
     }
 
     @Step("Проверка отображения кнопки Оформить заказ")
-    public void checkCreateOrderButtonVisibility() {
-        new WebDriverWait(driver, Duration.ofSeconds(2))
-                .until(ExpectedConditions.visibilityOfElementLocated(createOrderButton));
+    public String getCreateOrderButtonText() {
+        return new WebDriverWait(driver, Duration.ofSeconds(2))
+                .until(ExpectedConditions.visibilityOfElementLocated(createOrderButton)).getText();
     }
 
 }

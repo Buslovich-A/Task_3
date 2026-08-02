@@ -11,6 +11,8 @@ import yandex.praktikum.pageobject.*;
 import java.time.Duration;
 import java.util.Random;
 
+import static org.junit.Assert.assertEquals;
+
 public class ProfileTest {
     private WebDriver driver;
     private MainPage mainPage;
@@ -24,9 +26,8 @@ public class ProfileTest {
     @Before
     public void setUp() {
         driver = new WebDriverCreator().createWebDriver();
+        driver.get(WebDriverCreator.BASE_URL);
         mainPage = new MainPage(driver);
-        driver.get("https://qa-stellarburgers.education-services.ru/");
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         loginPage = new LoginPage(driver);
         email = "bus" + new Random().nextInt(1000) + "@yandex.by";
         password = "qwer123";
@@ -43,28 +44,28 @@ public class ProfileTest {
     @Test
     public void redirectToProfileByClickToProfileButton() {
         mainPage.clickProfileButton();
-        profilePage.checkLogoutButtonVisibility();
+        assertEquals("Выход", profilePage.getLogoutButtonText());
     }
 
     @Test
     public void redirectToConstructor() {
         mainPage.clickProfileButton();
         profilePage.clickConstructorButton();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @Test
     public void redirectToMainPageByClickStellarBurgersLogo() {
         mainPage.clickProfileButton();
         profilePage.clickStellarBurgersLogo();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @Test
     public void checkLogout() {
         mainPage.clickProfileButton();
         profilePage.clickLogoutButton();
-        loginPage.checkLoginPageVisibility();
+        assertEquals("Войти", loginPage.getLoginButtonText());
     }
 
 

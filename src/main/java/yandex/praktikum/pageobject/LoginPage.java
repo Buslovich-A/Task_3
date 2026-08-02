@@ -39,23 +39,26 @@ public class LoginPage {
 
     @Step("Клик по кнопке Войти")
     public void clickLoginButton() {
-        driver.findElement(loginButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 
     @Step("Клик по ссылке Зарегистрироваться")
     public void clickRegisterLink() {
-        driver.findElement(registerLink).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+            .until(ExpectedConditions.elementToBeClickable(registerLink)).click();
     }
 
     @Step("Клик по ссылке Восстановить пароль")
     public void clickPasswordRecoveryButton() {
-        driver.findElement(passwordRecoveryButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.elementToBeClickable(passwordRecoveryButton)).click();
     }
 
-    @Step("Проверка открытия формы логина")
-    public void checkLoginPageVisibility() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
+    @Step("Проверка отображение формы логина")
+    public String getLoginButtonText() {
+        return new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(loginButton)).getText();
     }
 
 }

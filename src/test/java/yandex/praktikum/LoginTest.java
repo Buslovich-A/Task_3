@@ -13,6 +13,8 @@ import yandex.praktikum.pageobject.RegisterPage;
 import java.time.Duration;
 import java.util.Random;
 
+import static org.junit.Assert.assertEquals;
+
 public class LoginTest {
     private WebDriver driver;
     private MainPage mainPage;
@@ -27,9 +29,8 @@ public class LoginTest {
     @Before
     public void setUp() {
         driver = new WebDriverCreator().createWebDriver();
+        driver.get(WebDriverCreator.BASE_URL);
         mainPage = new MainPage(driver);
-        driver.get("https://qa-stellarburgers.education-services.ru/");
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         loginPage = new LoginPage(driver);
         email = "bus" + new Random().nextInt(1000) + "@yandex.by";
         password = "qwer123";
@@ -44,7 +45,7 @@ public class LoginTest {
         loginPage.enterEmail(email);
         loginPage.enterPassword(password);
         loginPage.clickLoginButton();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @Test
@@ -53,7 +54,7 @@ public class LoginTest {
         loginPage.enterEmail(email);
         loginPage.enterPassword(password);
         loginPage.clickLoginButton();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @Test
@@ -65,7 +66,7 @@ public class LoginTest {
         loginPage.enterEmail(email);
         loginPage.enterPassword(password);
         loginPage.clickLoginButton();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @Test
@@ -77,7 +78,7 @@ public class LoginTest {
         loginPage.enterEmail(email);
         loginPage.enterPassword(password);
         loginPage.clickLoginButton();
-        mainPage.checkCreateOrderButtonVisibility();
+        assertEquals("Оформить заказ", mainPage.getCreateOrderButtonText());
     }
 
     @After

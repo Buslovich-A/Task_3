@@ -12,6 +12,8 @@ import yandex.praktikum.pageobject.RegisterPage;
 import java.time.Duration;
 import java.util.Random;
 
+import static org.junit.Assert.assertEquals;
+
 public class RegistrationTest {
     private WebDriver driver;
     private MainPage mainPage;
@@ -25,9 +27,8 @@ public class RegistrationTest {
     @Before
     public void setUp() {
         driver = new WebDriverCreator().createWebDriver();
+        driver.get(WebDriverCreator.BASE_URL);
         mainPage = new MainPage(driver);
-        driver.get("https://qa-stellarburgers.education-services.ru/");
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         mainPage.clickLoginToAccountButton();
         loginPage = new LoginPage(driver);
         loginPage.clickRegisterLink();
@@ -40,10 +41,10 @@ public class RegistrationTest {
         registerPage.enterEmail(email);
         registerPage.enterPassword(password);
         registerPage.clickRegisterButton();
-        loginPage.checkLoginPageVisibility();
         UserLogin userLogin = new UserLogin(email, password);
         Response loginResponse = userOperations.sendLoginUserRequest(userLogin);
         token = loginResponse.then().extract().path("accessToken");
+        assertEquals("Войти", loginPage.getLoginButtonText());
     }
 
     @Test
@@ -52,7 +53,7 @@ public class RegistrationTest {
         registerPage.enterEmail(email);
         registerPage.enterPassword("test1");
         registerPage.clickRegisterButton();
-        registerPage.checkIncorrectPasswordMessageVisibility();
+        assertEquals("Некорректный пароль", registerPage.getIncorrectPasswordMessageText());
     }
 
     @After
